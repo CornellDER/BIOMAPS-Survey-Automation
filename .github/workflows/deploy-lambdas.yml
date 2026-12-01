@@ -6,7 +6,9 @@ on:
 
 env:
   AWS_REGION: us-east-2  # Change to your AWS region
-
+permissions:
+  id-token: write # Required for requesting the JWT OIDC token
+  contents: read  # Required for actions/checkout
 jobs:
   detect-changes:
     runs-on: ubuntu-latest
@@ -46,8 +48,7 @@ jobs:
           python-version: "3.13"
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.aws_role_arn }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Install dependencies and deploy
         run: |
@@ -69,8 +70,7 @@ jobs:
           python-version: "3.13"
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.aws_role_arn }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Install dependencies and deploy
         run: |
@@ -92,8 +92,7 @@ jobs:
           python-version: "3.13"
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.aws_role_arn }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Install dependencies and deploy
         run: |
@@ -112,8 +111,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.aws_role_arn }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Deploy
         run: |
@@ -134,8 +132,7 @@ jobs:
           python-version: "3.13"
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.aws_role_arn }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Install dependencies and deploy
         run: |
